@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================================================
+   REGLAS DE REALISMO Y NATIVO (iOS / ANDROID)
+   ================================================== */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  outline: none !important;
+  box-sizing: border-box;
+}
+
+:root {
+  --app-zoom: 1;
+  --app-zoom-percent: 100%;
+}
+
+/* ==================================================
+   REGLAS CRÍTICAS DE ZOOM: 100% DE PANTALLA SIN BORDES
+   Garantiza que a cualquier zoom (80% - 120%), TODAS las
+   pantallas llenen el 100% del alto y ancho del dispositivo
+   sin dejar jamás bordes blancos, verdes o sin pintar abajo.
+   ================================================== */
+html {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: touch;
+  width: 100% !important;
+  min-height: calc(100dvh / var(--app-zoom, 1)) !important;
+  height: calc(100dvh / var(--app-zoom, 1)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+body {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: touch;
+  width: 100% !important;
+  min-height: calc(100dvh / var(--app-zoom, 1)) !important;
+  height: calc(100dvh / var(--app-zoom, 1)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  background-color: #f8fafc;
+}
+
+/* Compensación de todos los contenedores de página a cualquier nivel de zoom */
+.h-\[100dvh\],
+.h-screen {
+  height: calc(100dvh / var(--app-zoom, 1)) !important;
+  min-height: calc(100dvh / var(--app-zoom, 1)) !important;
+}
+
+.min-h-screen,
+.min-h-\[100dvh\] {
+  min-height: calc(100dvh / var(--app-zoom, 1)) !important;
+}
+
+/* Capas fijas e insets */
+.fixed.inset-0 {
+  min-height: calc(100dvh / var(--app-zoom, 1)) !important;
+  height: calc(100dvh / var(--app-zoom, 1)) !important;
+}
+
+input, textarea, select {
+  -webkit-user-select: auto !important;
+  -moz-user-select: auto !important;
+  -ms-user-select: auto !important;
+  user-select: auto !important;
+  font-family: inherit;
+}
+
+/* Bloqueo total de descarga y arrastre de imágenes / iconos */
+img, svg, picture {
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+  pointer-events: none !important;
+}
+
+button, a, [role="button"], .clickable {
+  pointer-events: auto !important;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-touch-callout: none !important;
+}
+
+/* Enmascaramiento de contraseña estilo app nativa */
+.masked-input {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+
+.unmasked-input {
+  -webkit-text-security: none;
+  text-security: none;
+}
+
+/* Quitar scrollbar visible manteniendo scroll y bloquear pull-to-refresh */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-y: none !important;
+  overscroll-behavior: contain !important;
+}
+
+.overflow-y-auto, .overflow-auto, .scrollable-content {
+  overscroll-behavior-y: none !important;
+  overscroll-behavior: contain !important;
+}
+
+/* ==================================================
+   BOTONES CON RELIEVE Y PROFUNDIDAD TÁCTIL (ESTILO IPHONE)
+   ================================================== */
+.btn-relief-green {
+  background: linear-gradient(180deg, #02cf58 0%, #009e43 100%);
+  box-shadow: 0 4px 0 #007330, 0 6px 14px rgba(0, 181, 81, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  transition: all 0.1s ease;
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-relief-green:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #007330, 0 2px 6px rgba(0, 181, 81, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-relief-blue {
+  background: linear-gradient(180deg, #004bd9 0%, #002d8a 100%);
+  box-shadow: 0 4px 0 #001e60, 0 6px 14px rgba(0, 57, 166, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  transition: all 0.1s ease;
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-relief-blue:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #001e60, 0 2px 6px rgba(0, 57, 166, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-relief-danger {
+  background: linear-gradient(180deg, #ff4d4f 0%, #d32f2f 100%);
+  box-shadow: 0 4px 0 #9a1b1b, 0 6px 14px rgba(211, 47, 47, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  transition: all 0.1s ease;
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-relief-danger:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #9a1b1b, 0 2px 6px rgba(211, 47, 47, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-relief-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+  box-shadow: 0 3px 0 #dbe0e6, 0 4px 10px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: 1px solid #e2e6ec;
+  border-radius: 14px;
+  transition: all 0.1s ease;
+}
+.btn-relief-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #dbe0e6, 0 2px 5px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* ==================================================
+   TICKET CONSTANCIA CON BORDES ONDULADOS / ZIGZAG (SCALLOPED)
+   ================================================== */
+.ticket-voucher {
+  position: relative;
+  background-color: #F3F5F4;
+  width: 92%;
+  max-width: 420px;
+  padding: 25px 22px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  border-radius: 0 !important;
+}
+
+.ticket-voucher::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle at 10px 10px, #F3F5F4 10px, transparent 11px);
+}
+
+.ticket-voucher::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle at 10px 0, #F3F5F4 10px, transparent 11px);
+}
+
+/* ==================================================
+   BADGE GRATIS ROBUSTO (NO SE DEFORMA EN HTML2CANVAS)
+   ================================================== */
+.badge-gratis {
+  background-color: #00b551 !important;
+  color: #ffffff !important;
+  width: 62px !important;
+  min-width: 62px !important;
+  max-width: 62px !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  max-height: 21px !important;
+  line-height: 21px !important;
+  text-align: center !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ==================================================
+   ANIMACIONES FLUIDAS (MODALES Y NOTIFICACIONES)
+   ================================================== */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
